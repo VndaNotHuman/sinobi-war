@@ -1,0 +1,8 @@
+{
+  "name": "Shinobi Konoha",
+  "description": "Game pertarungan shinobi bertema Naruto dan Boruto di Desa Konoha dengan 35 ninja, mode cerita, 2v2, bos, dan Ryo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

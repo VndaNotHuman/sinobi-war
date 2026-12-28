@@ -232,8 +232,9 @@ fun ArenaCanvas(
                 drawCloneEntity(clone, scaleX, groundY, scaleY, animTime, shakeX, shakeY)
             }
 
-            // Segmented 2D Fighters & 50 Monsters (including Duo 2v2 slots p3/p4!)
+            // Segmented 2D Fighters & Ninja Enemies (including Duo 2v2 slots p3/p4!)
             val allFighters = listOfNotNull(snapshot.p1, snapshot.p2, snapshot.p3, snapshot.p4)
+            drawS28GlobalEffects(allFighters, scaleX, groundY, scaleY, w, h, animTime)
             val orderedFighters = allFighters.sortedBy {
                 if (it.action == FighterAction.PUNCH || it.action == FighterAction.KICK || it.action == FighterAction.SKILL || it.action == FighterAction.ULTIMATE) 1 else 0
             }
@@ -241,14 +242,17 @@ fun ArenaCanvas(
                 if (fighter.isDead) continue
                 val isChained = snapshot.chains.isNotEmpty() &&
                     ((snapshot.ultimateCasterSlot == 0 && fighter.team == 1) || (snapshot.ultimateCasterSlot == 1 && fighter.team == 0))
+                val fcx = fighter.x * scaleX + shakeX
+                val fFootY = groundY - fighter.y * scaleY + shakeY
+                drawS28FighterVfx(fighter, fcx, fFootY, scaleY, animTime)
                 if (fighter.monsterId != null) {
                     drawMonsterFighter(fighter, scaleX, groundY, scaleY, animTime, shakeX, shakeY)
                 } else {
                     drawSegmentedFighter(fighter, scaleX, groundY, scaleY, animTime, shakeX, shakeY, isChained)
                     drawFighterStatusOverlays(
                         f = fighter,
-                        cx = fighter.x * scaleX + shakeX,
-                        footY = groundY - fighter.y * scaleY + shakeY,
+                        cx = fcx,
+                        footY = fFootY,
                         scaleY = scaleY
                     )
                 }
@@ -617,6 +621,12 @@ private fun DrawScope.drawCloneEntity(clone: CloneEntity, scaleX: Float, groundY
     val u = scaleY.coerceIn(0.65f, 1.35f)
     val f = clone.facing.toFloat()
 
+    // 28 Shippuden/Boruto custom summons (Toad, Katsuyu, Manda, Rinnegan Dog, Clay Dragon, Sasori Puppet, Mitsuki Snake)
+    if (drawS28Summon(clone, cx, baseY, scaleY, animTime)) {
+        drawRect(Color.Black.copy(alpha = 0.65f), Offset(cx - 22f * u, baseY - 82f * u), Size(44f * u, 5f * u))
+        drawRect(clone.color, Offset(cx - 22f * u, baseY - 82f * u), Size(44f * u * (clone.hp / clone.maxHp.coerceAtLeast(1f)).coerceIn(0f, 1f), 5f * u))
+        return
+    }
     // Skill summons kept: White Zetsu, Madara Wood Clone, Hashirama Wood Golem, Naruto Kage Bunshin!
     // Obito White Zetsu summon
     if (clone.kind == "ZETSU_PUTIH") {
@@ -883,6 +893,7 @@ private fun DrawScope.drawProjectile(pr: ArenaProjectile, scaleX: Float, groundY
     val cy = groundY - pr.y * scaleY + oy
     val r = pr.radius * scaleY.coerceIn(0.75f, 1.35f)
     val dir = if (pr.vx >= 0f) 1f else -1f
+    if (drawS28Projectile(pr, cx, cy, r, dir, animTime)) return
     when (pr.kind) {
         ProjectileKind.BOOK -> {
             rotate(degrees = pr.phase * 140f, pivot = Offset(cx, cy)) {
@@ -1070,6 +1081,7 @@ private fun DrawScope.drawProjectile(pr: ArenaProjectile, scaleX: Float, groundY
             drawCircle(pr.color, radius = r, center = Offset(cx, cy))
             drawCircle(Color.White, radius = r * 0.45f, center = Offset(cx, cy))
         }
+        else -> Unit
     }
 }
 

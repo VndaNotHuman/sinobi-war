@@ -235,35 +235,427 @@ object GameData {
             passiveName = "Sel Asli & Kebal Genjutsu",
             passiveDesc = "Sembuh 20 HP/dtk, chakra +1.5%/dtk, kebal Mugen Tsukuyomi & tidur."
         ),
-        // === 28 SHINOBI SLOTS (8..35) — NO RANDOM SKILLS ===
-        slotHero(CharacterId.TOBIRAMA, "Tobirama", "Hokage Kedua", "Suiton & Kunai", Color(0xFF1D4ED8), Color(0xFF60A5FA), "WATER", maxHp = 1100),
-        slotHero(CharacterId.MINATO, "Minato", "Hokage Keempat", "Kunai Hiraishin", Color(0xFFFACC15), Color(0xFFFEF08A), "LIGHTNING", maxHp = 1050, spdMult = 1.15f),
-        slotHero(CharacterId.JIRAIYA, "Jiraiya", "Sannin Kodok", "Gulungan Myoboku", Color(0xFFDC2626), Color(0xFFFB923C), "FIRE", maxHp = 1150),
-        slotHero(CharacterId.TSUNADE, "Tsunade", "Hokage Kelima", "Tinju Byakugou", Color(0xFF16A34A), Color(0xFF86EFAC), "NATURE", maxHp = 1200),
-        slotHero(CharacterId.OROCHIMARU, "Orochimaru", "Sannin Ular", "Pedang Kusanagi", Color(0xFF6B21A8), Color(0xFFD8B4FE), "SHADOW", maxHp = 1100),
-        slotHero(CharacterId.ITACHI, "Itachi", "Shinobi Uchiha", "Mangekyou Sharingan", Color(0xFFB91C1C), Color(0xFFFF2E63), "FIRE", maxHp = 1050, spdMult = 1.12f),
-        slotHero(CharacterId.PAIN, "Pain", "Enam Jalan Akatsuki", "Rinnegan", Color(0xFFEA580C), Color(0xFFC084FC), "SHADOW", maxHp = 1150),
-        slotHero(CharacterId.KONAN, "Konan", "Malaikat Kertas", "Origami Chakra", Color(0xFF2563EB), Color(0xFF93C5FD), "WIND", maxHp = 1050),
-        slotHero(CharacterId.KISAME, "Kisame", "Pendekar Kabut", "Samehada", Color(0xFF0369A1), Color(0xFF38BDF8), "WATER", maxHp = 1200),
-        slotHero(CharacterId.DEIDARA, "Deidara", "Seniman Ledakan", "Tanah Liat Chakra", Color(0xFFD97706), Color(0xFFFDE047), "EARTH", maxHp = 1050),
-        slotHero(CharacterId.HIDAN, "Hidan", "Pengikut Jashin", "Sabit Tiga Bilah", Color(0xFF991B1B), Color(0xFFFCA5A5), "SHADOW", maxHp = 1150),
-        slotHero(CharacterId.KAKUZU, "Kakuzu", "Pemburu Hadiah", "Benang Hitam", Color(0xFF3F6212), Color(0xFFBEF264), "EARTH", maxHp = 1200),
-        slotHero(CharacterId.SASORI, "Sasori", "Ahli Boneka", "Boneka Hiruko", Color(0xFF7F1D1D), Color(0xFFFB7185), "POISON", maxHp = 1050),
-        slotHero(CharacterId.GAARA, "Gaara", "Kazekage Kelima", "Labu Pasir", Color(0xFFB45309), Color(0xFFFCD34D), "EARTH", maxHp = 1150),
-        slotHero(CharacterId.ROCK_LEE, "Rock Lee", "Ahli Taijutsu", "Tinju Konoha", Color(0xFF15803D), Color(0xFF4ADE80), "WIND", maxHp = 1100, spdMult = 1.14f),
-        slotHero(CharacterId.NEJI, "Neji", "Klan Hyuga", "Byakugan", Color(0xFF475569), Color(0xFFE2E8F0), "WIND", maxHp = 1080),
-        slotHero(CharacterId.HINATA, "Hinata", "Klan Hyuga", "Tinju Singa Kembar", Color(0xFF4338CA), Color(0xFFC7D2FE), "LIGHT", maxHp = 1080),
-        slotHero(CharacterId.SHIKAMARU, "Shikamaru", "Klan Nara", "Jutsu Bayangan", Color(0xFF1E293B), Color(0xFF94A3B8), "SHADOW", maxHp = 1050),
-        slotHero(CharacterId.MIGHT_GUY, "Might Guy", "Binatang Buas Konoha", "Delapan Gerbang", Color(0xFF166534), Color(0xFFFB7185), "FIRE", maxHp = 1150, spdMult = 1.12f),
-        slotHero(CharacterId.KAGUYA, "Kaguya", "Leluhur Chakra", "Byakugan & Rinne Sharingan", Color(0xFF6D28D9), Color(0xFFF1F5F9), "SHADOW", maxHp = 1200),
-        slotHero(CharacterId.BORUTO, "Boruto", "Shinobi Konoha", "Kunai & Karma", Color(0xFF0284C7), Color(0xFFFACC15), "LIGHTNING", maxHp = 1080, spdMult = 1.10f),
-        slotHero(CharacterId.SARADA, "Sarada", "Klan Uchiha", "Sharingan & Tinju", Color(0xFFDC2626), Color(0xFFFF6B6B), "FIRE", maxHp = 1080),
-        slotHero(CharacterId.MITSUKI, "Mitsuki", "Shinobi Bulan", "Jutsu Ular Petir", Color(0xFF0D9488), Color(0xFF99F6E4), "LIGHTNING", maxHp = 1060),
-        slotHero(CharacterId.KAWAKI, "Kawaki", "Pengguna Karma", "Karma Hitam", Color(0xFF1F2937), Color(0xFFEF4444), "SHADOW", maxHp = 1120),
-        slotHero(CharacterId.HIMAWARI, "Himawari", "Klan Uzumaki", "Byakugan", Color(0xFFEC4899), Color(0xFFFDE047), "LIGHT", maxHp = 1000),
-        slotHero(CharacterId.SHISUI, "Shisui", "Uchiha Tercepat", "Kotoamatsukami", Color(0xFF059669), Color(0xFFFF2E63), "FIRE", maxHp = 1080, spdMult = 1.16f),
-        slotHero(CharacterId.KILLER_BEE, "Killer Bee", "Jinchuriki Ekor 8", "Tujuh Pedang", Color(0xFFCA8A04), Color(0xFF38BDF8), "LIGHTNING", maxHp = 1180),
-        slotHero(CharacterId.TEMARI, "Temari", "Kunoichi Pasir", "Kipas Raksasa", Color(0xFF7C3AED), Color(0xFF4ADE80), "WIND", maxHp = 1080)
+        // === 28 SHINOBI LENGKAP (8..35) — 7 CORE HEROES UNTOUCHED ===
+        CharacterDef(
+            id = CharacterId.TOBIRAMA, name = "Tobirama", spiritName = "Hokage Kedua • Senju",
+            weaponName = "Suidanha & Hiraishin", roleSummary = "HP 1100 • Sensor, Air, Teleport & Kibaku",
+            ultimateName = "EDO GOJO KIBAKU", ultimateDesc = "Edo meledak di samping musuh 380 dmg + stun 1.5 dtk (bos 1 dtk).",
+            skills = listOf(
+                SkillDef(1, "Suidanha", 4.0f, "Semburan air 170, dorong & lambat 30% 2 dtk"),
+                SkillDef(2, "Hiraishin", 7.0f, "Kunai tanda 80 (6 dtk); tap lagi teleport 180"),
+                SkillDef(3, "Kibaku Fuda", 8.0f, "Meledak stlh 2 dtk 240 dmg (2v2 dekat 120)")
+            ),
+            maxHp = 1100, damageMultiplier = 1.0f, speedMultiplier = 1.12f, jumpMultiplier = 1.08f,
+            blockDamageFactor = 0.44f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF1D4ED8), glowColor = Color(0xFF60A5FA),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "WATER",
+            passiveName = "Sensor", passiveDesc = "Lihat musuh sembunyi; habis musuh teleport pukul +30% (CD 5 dtk)."
+        ),
+        CharacterDef(
+            id = CharacterId.MINATO, name = "Minato", spiritName = "Kilat Kuning Konoha",
+            weaponName = "Kunai Hiraishin", roleSummary = "HP 1100 • Teleport Kilat & Rasengan",
+            ultimateName = "SHIKI FUJIN RASENGAN", ultimateDesc = "400 dmg, kurangi Chakra musuh 50% (2v2 dekat 150).",
+            skills = listOf(
+                SkillDef(1, "Rasengan", 4.0f, "190 pental (bertanda Hiraishin jadi 240)"),
+                SkillDef(2, "Kunai Hiraishin", 5.0f, "3 kunai x60 + tanda 6 dtk; tap lagi teleport"),
+                SkillDef(3, "Hiraishin Lv.2", 7.0f, "Teleport atas 220, stun 1 dtk, tembus perisai")
+            ),
+            maxHp = 1100, damageMultiplier = 1.0f, speedMultiplier = 1.22f, jumpMultiplier = 1.14f,
+            blockDamageFactor = 0.45f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFFFACC15), glowColor = Color(0xFFFEF08A),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "LIGHTNING",
+            passiveName = "Kilat Kuning", passiveDesc = "Habis teleport pukul +40% & kebal lambat 3 dtk; kabur stun (CD 10 dtk)."
+        ),
+        CharacterDef(
+            id = CharacterId.JIRAIYA, name = "Jiraiya", spiritName = "Sannin Kodok Myoboku",
+            weaponName = "Gulungan & Hari Jizo", roleSummary = "HP 1200 • Energi Alam, Katak & Sage Mode",
+            ultimateName = "SAGE GAMABUNTA", ultimateDesc = "Timpa 250 + Sage 10 dtk (+40% dmg, +25 HP/dtk, S1 300).",
+            skills = listOf(
+                SkillDef(1, "Rasengan", 5.0f, "200 dmg pental jauh (Sage: 300)"),
+                SkillDef(2, "Katak Myoboku", 8.0f, "Summon 8 dtk 300 HP: timpa 90/3 dtk + lambat 40%"),
+                SkillDef(3, "Rambut Jarum", 7.0f, "4 dtk dmg -40% & pantul 40 saat dipukul dekat")
+            ),
+            maxHp = 1200, damageMultiplier = 1.0f, speedMultiplier = 1.04f, jumpMultiplier = 1.08f,
+            blockDamageFactor = 0.42f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFFDC2626), glowColor = Color(0xFFFB923C),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "FIRE",
+            passiveName = "Energi Alam", passiveDesc = "Tiap skill +1 tumpuk (maks 3); di 3 tumpuk skill berikutnya +50%."
+        ),
+        CharacterDef(
+            id = CharacterId.TSUNADE, name = "Tsunade", spiritName = "Hokage Kelima • Byakugou",
+            weaponName = "Tinju Chakra Byakugou", roleSummary = "HP 1200 • Simpan Chakra, Katsuyu & Kebal",
+            ultimateName = "BYAKUGOU PENUH", ultimateDesc = "10 dtk: +60 HP/dtk, pukul +50%, kebal stun, tahan 1 HP.",
+            skills = listOf(
+                SkillDef(1, "Pukulan Chakra", 4.0f, "210 dmg, stun 1 dtk (2v2 dekat 120)"),
+                SkillDef(2, "Katsuyu", 9.0f, "Summon 350 HP: asam 80/3 dtk + sembuh 40/dtk"),
+                SkillDef(3, "Sembuh Byakugou", 8.0f, "Sembuh sebesar simpanan chakra (0-400)")
+            ),
+            maxHp = 1200, damageMultiplier = 1.0f, speedMultiplier = 1.04f, jumpMultiplier = 1.06f,
+            blockDamageFactor = 0.42f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF16A34A), glowColor = Color(0xFF86EFAC),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "NATURE",
+            passiveName = "Byakugou", passiveDesc = "Simpan 20% damage masuk jadi chakra sembuh (maks 400)."
+        ),
+        CharacterDef(
+            id = CharacterId.OROCHIMARU, name = "Orochimaru", spiritName = "Sannin Ular Legenda",
+            weaponName = "Pedang Kusanagi", roleSummary = "HP 1150 • Ganti Kulit, Manda & Edo Tensei",
+            ultimateName = "EDO TENSEI HOKAGE", ultimateDesc = "Edo Hashirama & Tobirama 380 dmg, ikat akar 2 dtk (bos lambat 50%).",
+            skills = listOf(
+                SkillDef(1, "Ular Mulut", 5.0f, "160 dmg + racun 25/dtk selama 4 dtk"),
+                SkillDef(2, "Manda", 9.0f, "Summon 350 HP: gigit 100/3 dtk + lambat 30%"),
+                SkillDef(3, "Kusanagi", 6.0f, "200 dmg tembus perisai + berdarah 20/dtk 3 dtk")
+            ),
+            maxHp = 1150, damageMultiplier = 1.0f, speedMultiplier = 1.08f, jumpMultiplier = 1.08f,
+            blockDamageFactor = 0.44f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF6B21A8), glowColor = Color(0xFFD8B4FE),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "SHADOW",
+            passiveName = "Ganti Kulit", passiveDesc = "1x saat HP <300: bersih efek negatif & sembuh 250 HP."
+        ),
+        CharacterDef(
+            id = CharacterId.ITACHI, name = "Itachi", spiritName = "Mangekyou Uchiha • Akatsuki",
+            weaponName = "Amaterasu & Susanoo Merah", roleSummary = "HP 1100 • Genjutsu, Api Hitam & Totsuka",
+            ultimateName = "YASAKA MAGATAMA", ultimateDesc = "Susanoo lempar 3 bola merah 390 + bakar 30/dtk 3 dtk (2v2 180).",
+            skills = listOf(
+                SkillDef(1, "Amaterasu", 7.0f, "Mata berdarah: 120 + api hitam 35/dtk 4 dtk"),
+                SkillDef(2, "Tsukuyomi", 8.0f, "Layar bulan merah: 150, ikat 2 dtk (bos lambat 50%)"),
+                SkillDef(3, "Susanoo Merah", 8.0f, "5 dtk: dmg masuk -50%, pukulan +50 dmg")
+            ),
+            maxHp = 1100, damageMultiplier = 1.0f, speedMultiplier = 1.14f, jumpMultiplier = 1.10f,
+            blockDamageFactor = 0.43f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFFB91C1C), glowColor = Color(0xFFFF2E63),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "FIRE",
+            passiveName = "Genjutsu Mata", passiveDesc = "Dipukul dari depan: serangan musuh meleset 30% selama 3 dtk (CD 6)."
+        ),
+        CharacterDef(
+            id = CharacterId.PAIN, name = "Pain", spiritName = "Enam Jalan Rinnegan",
+            weaponName = "Shinra Tensei & Tongkat", roleSummary = "HP 1200 • Tolak/Tarik & Chibaku Tensei",
+            ultimateName = "CHIBAKU TENSEI", ultimateDesc = "Bola gravitasi raksasa 400 dmg, stun 2 dtk (bos lambat 50% 3 dtk).",
+            skills = listOf(
+                SkillDef(1, "Shinra Tensei", 6.0f, "Dorong terpental musuh dekat 180 dmg"),
+                SkillDef(2, "Bansho Tenin", 7.0f, "Tarik musuh mendekat 100 dmg + stun 1 dtk"),
+                SkillDef(3, "Hewan Rinnegan", 9.0f, "Summon anjing 8 dtk 300 HP: gigit 90/3 dtk")
+            ),
+            maxHp = 1200, damageMultiplier = 1.0f, speedMultiplier = 1.04f, jumpMultiplier = 1.08f,
+            blockDamageFactor = 0.42f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFFEA580C), glowColor = Color(0xFFC084FC),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "SHADOW",
+            passiveName = "Enam Jalan", passiveDesc = "Tiap skill memanggil 1 Pain lain memukul 50 dmg."
+        ),
+        CharacterDef(
+            id = CharacterId.KONAN, name = "Konan", spiritName = "Malaikat Kertas Ame",
+            weaponName = "Origami Peledak", roleSummary = "HP 1050 • Terbang & Lautan Kertas Bom",
+            ultimateName = "LAUTAN KERTAS BOM", ultimateDesc = "390 dmg (2v2 dua musuh 320 masing-masing).",
+            skills = listOf(
+                SkillDef(1, "Shuriken Kertas", 4.0f, "Lempar shuriken origami total 170 dmg"),
+                SkillDef(2, "Kertas Peledak", 7.0f, "Meledak 2 dtk: 230 dmg (dekat 110)"),
+                SkillDef(3, "Sayap Kertas", 8.0f, "Terbang 4 dtk: kebal pukul dekat, skill +30%")
+            ),
+            maxHp = 1050, damageMultiplier = 1.0f, speedMultiplier = 1.12f, jumpMultiplier = 1.15f,
+            blockDamageFactor = 0.46f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF2563EB), glowColor = Color(0xFF93C5FD),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "WIND",
+            passiveName = "Badan Kertas", passiveDesc = "20% serangan non-ulti musuh meleset."
+        ),
+        CharacterDef(
+            id = CharacterId.KISAME, name = "Kisame", spiritName = "Monster Kabut • Samehada",
+            weaponName = "Pedang Samehada", roleSummary = "HP 1250 • Sedot Chakra & Hiu Raksasa",
+            ultimateName = "DAIKODAN", ultimateDesc = "380 dmg + bonus Chakra musuh (maks +120), kosongkan Chakra musuh.",
+            skills = listOf(
+                SkillDef(1, "Tebas Samehada", 5.0f, "200 dmg, sedot 20% Chakra musuh"),
+                SkillDef(2, "Hiu Air", 6.0f, "3 hiu total 180 dmg + lambat 30% 2 dtk"),
+                SkillDef(3, "Kubah Air", 9.0f, "6 dtk: lambat 50%, sedot 5% Chakra & +30 HP/dtk")
+            ),
+            maxHp = 1250, damageMultiplier = 1.0f, speedMultiplier = 1.04f, jumpMultiplier = 1.04f,
+            blockDamageFactor = 0.40f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF0369A1), glowColor = Color(0xFF38BDF8),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "WATER",
+            passiveName = "Samehada", passiveDesc = "Pukulan sedot 5% Chakra musuh & sembuh 20 HP."
+        ),
+        CharacterDef(
+            id = CharacterId.DEIDARA, name = "Deidara", spiritName = "Seniman Ledakan Iwa",
+            weaponName = "Tanah Liat C1-C4", roleSummary = "HP 1050 • Bom, Naga Tanah Liat & C4",
+            ultimateName = "C4 KARURA", ultimateDesc = "400 dmg + racun bom 25/dtk 4 dtk (tak kena yg terbang).",
+            skills = listOf(
+                SkillDef(1, "Burung Peledak", 4.0f, "Ledakan tanah liat 170 dmg"),
+                SkillDef(2, "Laba-laba Peledak", 7.0f, "Jebakan 6 dtk: 200 dmg + lambat 40% 2 dtk"),
+                SkillDef(3, "Naga Tanah Liat", 9.0f, "Summon 8 dtk 280 HP: bom 80/3 dtk")
+            ),
+            maxHp = 1050, damageMultiplier = 1.0f, speedMultiplier = 1.12f, jumpMultiplier = 1.12f,
+            blockDamageFactor = 0.46f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFFD97706), glowColor = Color(0xFFFDE047),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "EARTH",
+            passiveName = "Seni Ledakan", passiveDesc = "Tiap ledakan kena: +10% dmg ledakan (maks +30%, reset stun)."
+        ),
+        CharacterDef(
+            id = CharacterId.HIDAN, name = "Hidan", spiritName = "Pengikut Abadi Jashin",
+            weaponName = "Sabit Tiga Bilah", roleSummary = "HP 1200 • Abadi 1 HP & Ritual Kutukan",
+            ultimateName = "PERSEMBAHAN JASHIN", ultimateDesc = "Self 200 dmg; musuh 420 (bertanda 500). Tak mati kena ulti sendiri.",
+            skills = listOf(
+                SkillDef(1, "Sabit Jashin", 5.0f, "170 dmg, tarik musuh mendekat"),
+                SkillDef(2, "Ambil Darah", 8.0f, "120 dmg + tanda ritual 8 dtk"),
+                SkillDef(3, "Ritual Kutukan", 8.0f, "Butuh tanda: self 150, musuh bertanda 300")
+            ),
+            maxHp = 1200, damageMultiplier = 1.0f, speedMultiplier = 1.08f, jumpMultiplier = 1.06f,
+            blockDamageFactor = 0.44f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF991B1B), glowColor = Color(0xFFFCA5A5),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "SHADOW",
+            passiveName = "Abadi", passiveDesc = "Tahan di 1 HP dari damage biasa; mati hanya kena ulti saat <100 HP."
+        ),
+        CharacterDef(
+            id = CharacterId.KAKUZU, name = "Kakuzu", spiritName = "Lima Jantung Abadi",
+            weaponName = "Jiongu & Topeng Elemen", roleSummary = "HP 1250 • 5 Jantung (Bangkit 4x)",
+            ultimateName = "LIMA TOPENG", ultimateDesc = "420 dmg (-40 untuk tiap jantung yang hancur).",
+            skills = listOf(
+                SkillDef(1, "Benang Hitam", 5.0f, "180 dmg + ikat gerak 1.5 dtk"),
+                SkillDef(2, "Topeng Api Angin", 7.0f, "220 dmg + bakar 25/dtk 3 dtk"),
+                SkillDef(3, "Topeng Petir Air", 7.0f, "200 dmg + stun petir 1 dtk")
+            ),
+            maxHp = 1250, damageMultiplier = 1.0f, speedMultiplier = 1.04f, jumpMultiplier = 1.04f,
+            blockDamageFactor = 0.40f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF3F6212), glowColor = Color(0xFFBEF264),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "EARTH",
+            passiveName = "5 Jantung", passiveDesc = "HP habis: 1 jantung pecah bangkit 400 HP (maks 4x)."
+        ),
+        CharacterDef(
+            id = CharacterId.SASORI, name = "Sasori", spiritName = "Pasir Merah • Boneka",
+            weaponName = "Pasir Besi & Hiruko", roleSummary = "HP 1100 • Kebal Racun/Bakar & Boneka",
+            ultimateName = "PASIR BESI DUNIA", ultimateDesc = "390 dmg, ikat 2 dtk (2v2 dua musuh 300 masing-masing).",
+            skills = listOf(
+                SkillDef(1, "Pasir Besi", 5.0f, "180 dmg + racun 20/dtk 4 dtk"),
+                SkillDef(2, "100 Boneka", 9.0f, "Summon 3 boneka (150 HP): pukul 50/3 dtk"),
+                SkillDef(3, "Ekor Kalajengking", 6.0f, "190 dmg + racun 30/dtk 3 dtk")
+            ),
+            maxHp = 1100, damageMultiplier = 1.0f, speedMultiplier = 1.08f, jumpMultiplier = 1.06f,
+            blockDamageFactor = 0.43f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF7F1D1D), glowColor = Color(0xFFFB7185),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "POISON",
+            passiveName = "Badan Boneka", passiveDesc = "Kebal racun & bakar; 1x HP <200 sembuh 200 HP."
+        ),
+        CharacterDef(
+            id = CharacterId.GAARA, name = "Gaara", spiritName = "Kazekage Kelima • Suna",
+            weaponName = "Labu Pasir Chakra", roleSummary = "HP 1150 • Perisai Pasir & Pemakaman",
+            ultimateName = "PEMAKAMAN PASIR", ultimateDesc = "410 dmg, stun 2 dtk (bos lambat 60% 3 dtk).",
+            skills = listOf(
+                SkillDef(1, "Pasir Menangkap", 6.0f, "150 dmg, ikat gerak 2 dtk"),
+                SkillDef(2, "Hujan Pasir", 5.0f, "180 dmg + lambat 40% 3 dtk"),
+                SkillDef(3, "Bola Pasir", 9.0f, "4 dtk kebal dmg (tak gerak; tap lagi keluar)")
+            ),
+            maxHp = 1150, damageMultiplier = 1.0f, speedMultiplier = 1.04f, jumpMultiplier = 1.06f,
+            blockDamageFactor = 0.38f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFFB45309), glowColor = Color(0xFFFCD34D),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "EARTH",
+            passiveName = "Pasir Melindungi", passiveDesc = "Damage masuk -25%; tiap 8 dtk 1 serangan jadi 0."
+        ),
+        CharacterDef(
+            id = CharacterId.ROCK_LEE, name = "Rock Lee", spiritName = "Ahli Taijutsu Konoha",
+            weaponName = "Tinju & Delapan Gerbang", roleSummary = "HP 1150 • Cepat, Lepas Pemberat & Asakujaku",
+            ultimateName = "GERBANG 6 ASAKUJAKU", ultimateDesc = "400 dmg api tinju; Lee kena 100 dmg diri sendiri.",
+            skills = listOf(
+                SkillDef(1, "Senpuu", 4.0f, "Tendangan putar 180 dmg pental"),
+                SkillDef(2, "Teratai Depan", 7.0f, "230 dmg + stun 1 dtk"),
+                SkillDef(3, "Lepas Pemberat", 10.0f, "6 dtk: spd/pukul +50%, hindar 20%")
+            ),
+            maxHp = 1150, damageMultiplier = 1.0f, speedMultiplier = 1.20f, jumpMultiplier = 1.15f,
+            blockDamageFactor = 0.44f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF15803D), glowColor = Color(0xFF4ADE80),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "WIND",
+            passiveName = "Taijutsu", passiveDesc = "Chakra dari pukulan 2x lebih cepat, pukulan biasa +30%."
+        ),
+        CharacterDef(
+            id = CharacterId.NEJI, name = "Neji", spiritName = "Jenius Klan Hyuga",
+            weaponName = "Byakugan & Juken", roleSummary = "HP 1100 • Tembus Perisai & Kunci Skill",
+            ultimateName = "128 TELAPAK KAITEN", ultimateDesc = "400 dmg; kunci skill & ulti 4 dtk (bos no-ulti 3 dtk).",
+            skills = listOf(
+                SkillDef(1, "Juken", 4.0f, "170 dmg, kurangi Chakra musuh 15%"),
+                SkillDef(2, "Kaiten", 7.0f, "3 dtk dmg -70%, pental dekat 100 dmg"),
+                SkillDef(3, "64 Telapak", 8.0f, "240 dmg, kunci skill musuh 3 dtk")
+            ),
+            maxHp = 1100, damageMultiplier = 1.0f, speedMultiplier = 1.14f, jumpMultiplier = 1.10f,
+            blockDamageFactor = 0.42f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF475569), glowColor = Color(0xFFE2E8F0),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "WIND",
+            passiveName = "Byakugan", passiveDesc = "Pukulan tembus perisai & lihat musuh yang sembunyi."
+        ),
+        CharacterDef(
+            id = CharacterId.HINATA, name = "Hinata", spiritName = "Putri Byakugan Hyuga",
+            weaponName = "Tinju Singa Kembar", roleSummary = "HP 1100 • Sedot Chakra & Pelindung Tim",
+            ultimateName = "SINGA KEMBAR RAKSASA", ultimateDesc = "390 dmg, kosongkan Chakra musuh, teman sembuh 200 HP.",
+            skills = listOf(
+                SkillDef(1, "Juken", 4.0f, "160 dmg + lambat 30% 2 dtk"),
+                SkillDef(2, "Singa Kembar", 7.0f, "220 dmg + sedot 20% Chakra musuh"),
+                SkillDef(3, "Kaiten Pelindung", 8.0f, "3 dtk dmg Hinata & teman -50%")
+            ),
+            maxHp = 1100, damageMultiplier = 1.0f, speedMultiplier = 1.10f, jumpMultiplier = 1.10f,
+            blockDamageFactor = 0.42f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF4338CA), glowColor = Color(0xFFC7D2FE),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "LIGHT",
+            passiveName = "Tekad", passiveDesc = "HP <40%: damage +40% & sembuh 15 HP/dtk."
+        ),
+        CharacterDef(
+            id = CharacterId.SHIKAMARU, name = "Shikamaru", spiritName = "Ahli Strategi Nara",
+            weaponName = "Jutsu Bayangan", roleSummary = "HP 1050 • 200 IQ & Ikat Bayangan",
+            ultimateName = "JEBAKAN BAYANGAN", ultimateDesc = "380 dmg, ikat 3 dtk (2v2 kena dua musuh berdekatan).",
+            skills = listOf(
+                SkillDef(1, "Bayangan Menangkap", 6.0f, "100 dmg, ikat total 2 dtk (bos lambat 60%)"),
+                SkillDef(2, "Bayangan Menusuk", 5.0f, "190 dmg (terikat bayangan jadi 260)"),
+                SkillDef(3, "Pisau Bayangan", 8.0f, "140 dmg, ikat gerak 3 dtk")
+            ),
+            maxHp = 1050, damageMultiplier = 1.0f, speedMultiplier = 1.06f, jumpMultiplier = 1.06f,
+            blockDamageFactor = 0.44f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF1E293B), glowColor = Color(0xFF94A3B8),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "SHADOW",
+            passiveName = "200 IQ", passiveDesc = "Habis musuh skill: skill musuh berikutnya -30% dmg (CD 6)."
+        ),
+        CharacterDef(
+            id = CharacterId.MIGHT_GUY, name = "Might Guy", spiritName = "Binatang Buas Konoha",
+            weaponName = "Delapan Gerbang", roleSummary = "HP 1200 • Hirudora & Yagai 500 Dmg",
+            ultimateName = "GERBANG 8 YAGAI", ultimateDesc = "500 dmg naga merah! Stlh itu HP sisa 50 & kaku 3 dtk.",
+            skills = listOf(
+                SkillDef(1, "Senpuu", 4.0f, "190 dmg pental jauh"),
+                SkillDef(2, "Asakujaku", 7.0f, "240 dmg + bakar 20/dtk 3 dtk"),
+                SkillDef(3, "Gerbang 7 Hirudora", 10.0f, "280 dmg pental (self 80 dmg)")
+            ),
+            maxHp = 1200, damageMultiplier = 1.02f, speedMultiplier = 1.18f, jumpMultiplier = 1.14f,
+            blockDamageFactor = 0.42f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF166534), glowColor = Color(0xFFFB7185),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "FIRE",
+            passiveName = "Semangat", passiveDesc = "Tiap kena pukul: dmg pukulan +5% (maks +40%, reset 5 dtk)."
+        ),
+        CharacterDef(
+            id = CharacterId.KAGUYA, name = "Kaguya", spiritName = "Leluhur Chakra Otsutsuki",
+            weaponName = "Tulang Abu & Dimensi", roleSummary = "HP 1300 • Dimensi Lava/Es & Bola Hitam",
+            ultimateName = "BOLA HITAM RAKSASA", ultimateDesc = "450 dmg, kosong Chakra musuh (2v2 dua musuh 350).",
+            skills = listOf(
+                SkillDef(1, "Tulang Abu", 6.0f, "200 dmg + racun abu 30/dtk 3 dtk"),
+                SkillDef(2, "Ganti Dimensi", 9.0f, "6 dtk: Lava 30/dtk atau Es lambat 50%"),
+                SkillDef(3, "Rambut Jarum", 5.0f, "180 dmg + ikat 1.5 dtk")
+            ),
+            maxHp = 1300, damageMultiplier = 1.02f, speedMultiplier = 1.08f, jumpMultiplier = 1.14f,
+            blockDamageFactor = 0.40f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF6D28D9), glowColor = Color(0xFFF1F5F9),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "SHADOW",
+            passiveName = "Ibu Chakra", passiveDesc = "Chakra +2%/dtk & sembuh 15 HP/dtk terus-menerus."
+        ),
+        CharacterDef(
+            id = CharacterId.BORUTO, name = "Boruto", spiritName = "Two Blue Vortex • Karma",
+            weaponName = "Katana & Uzuhiko", roleSummary = "HP 1150 • Serap Karma, Uzuhiko & Hiraishin",
+            ultimateName = "KARMA PENUH", ultimateDesc = "Pusaran 200 + 8 dtk (+40% dmg, +25 HP/dtk, S1 Uzuhiko 320).",
+            skills = listOf(
+                SkillDef(1, "Rasengan Uzuhiko", 6.0f, "220 dmg + lambat 60% 3 dtk (Ulti: 320)"),
+                SkillDef(2, "Hiraishin", 6.0f, "Teleport tebas katana 190 dmg"),
+                SkillDef(3, "Rasengan Hilang", 5.0f, "180 dmg, tak bisa dihindari")
+            ),
+            maxHp = 1150, damageMultiplier = 1.0f, speedMultiplier = 1.16f, jumpMultiplier = 1.12f,
+            blockDamageFactor = 0.44f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF0284C7), glowColor = Color(0xFFF472B6),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "LIGHTNING",
+            passiveName = "Karma", passiveDesc = "Serap skill musuh: dmg -50% & Chakra +20% (CD 6)."
+        ),
+        CharacterDef(
+            id = CharacterId.SARADA, name = "Sarada", spiritName = "Uchiha • Mangekyou Ohirume",
+            weaponName = "Chidori & Shuriken Api", roleSummary = "HP 1100 • Sharingan, Chidori & Ohirume",
+            ultimateName = "MANGEKYO OHIRUME", ultimateDesc = "Lubang hitam 400 dmg, ikat 2.5 dtk (bos lambat 60% 3 dtk).",
+            skills = listOf(
+                SkillDef(1, "Chidori", 5.0f, "210 dmg + stun petir 1 dtk"),
+                SkillDef(2, "Pukulan Sakura", 6.0f, "230 dmg pental (2v2 dekat 120)"),
+                SkillDef(3, "Shuriken Api", 5.0f, "180 dmg + bakar 20/dtk 3 dtk")
+            ),
+            maxHp = 1100, damageMultiplier = 1.0f, speedMultiplier = 1.12f, jumpMultiplier = 1.10f,
+            blockDamageFactor = 0.44f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFFDC2626), glowColor = Color(0xFFFF6B6B),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "FIRE",
+            passiveName = "Sharingan", passiveDesc = "Hindar 20%; pukulan setelah menghindar +40% dmg."
+        ),
+        CharacterDef(
+            id = CharacterId.MITSUKI, name = "Mitsuki", spiritName = "Sage Mode Ular Bulan",
+            weaponName = "Petir Ungu & Ular", roleSummary = "HP 1100 • Kebal Racun, Sembuh & Sage Ular",
+            ultimateName = "SAGE MODE ULAR", ultimateDesc = "Gelombang 180 + 10 dtk (+40% dmg, S1 Naga Ular 280).",
+            skills = listOf(
+                SkillDef(1, "Tangan Ular", 5.0f, "180 dmg + racun 25/dtk 3 dtk (Sage: 280)"),
+                SkillDef(2, "Petir Ungu", 6.0f, "200 dmg + stun 1 dtk"),
+                SkillDef(3, "Kloning Ular", 8.0f, "Summon 6 dtk 200 HP: pukul 60/3 dtk + racun")
+            ),
+            maxHp = 1100, damageMultiplier = 1.0f, speedMultiplier = 1.12f, jumpMultiplier = 1.12f,
+            blockDamageFactor = 0.44f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF0D9488), glowColor = Color(0xFF99F6E4),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "LIGHTNING",
+            passiveName = "Badan Buatan", passiveDesc = "Kebal racun & tiap pakai skill sembuh 30 HP."
+        ),
+        CharacterDef(
+            id = CharacterId.KAWAKI, name = "Kawaki", spiritName = "Karma Isshiki • Daikokuten",
+            weaponName = "Tongkat Hitam & Kubus", roleSummary = "HP 1200 • Serap Karma & Kunci Skill",
+            ultimateName = "KARMA PENUH", ultimateDesc = "Ledakan 220 + 10 dtk bertanduk (+45% dmg, -30% dmg, sedot 10%).",
+            skills = listOf(
+                SkillDef(1, "Tangan Senjata", 5.0f, "Tebasan ilmiah 200 dmg"),
+                SkillDef(2, "Kubus Daikokuten", 8.0f, "240 dmg + lambat 50% 3 dtk"),
+                SkillDef(3, "Tongkat Hitam", 6.0f, "190 dmg, kunci skill musuh 3 dtk")
+            ),
+            maxHp = 1200, damageMultiplier = 1.0f, speedMultiplier = 1.10f, jumpMultiplier = 1.08f,
+            blockDamageFactor = 0.42f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF1F2937), glowColor = Color(0xFFEF4444),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "SHADOW",
+            passiveName = "Karma", passiveDesc = "Serap skill musuh: sembuh 80 HP & Chakra +15% (CD 6)."
+        ),
+        CharacterDef(
+            id = CharacterId.HIMAWARI, name = "Himawari", spiritName = "Byakugan & Kurama Kecil",
+            weaponName = "Juken & Bola Bijuu", roleSummary = "HP 1050 • Perisai Tim & Mode Kurama",
+            ultimateName = "MODE KURAMA", ultimateDesc = "Gelombang 190 + 10 dtk (+40% dmg, +40 HP/dtk, S2 330).",
+            skills = listOf(
+                SkillDef(1, "Juken", 4.0f, "170 dmg, kurangi Chakra musuh 20%"),
+                SkillDef(2, "Bola Bijuu Kecil", 7.0f, "230 dmg pental (Ulti: 330)"),
+                SkillDef(3, "Perisai Kurama", 8.0f, "Perisai 250 HP selama 5 dtk (diri & teman)")
+            ),
+            maxHp = 1050, damageMultiplier = 1.0f, speedMultiplier = 1.12f, jumpMultiplier = 1.12f,
+            blockDamageFactor = 0.45f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFFEC4899), glowColor = Color(0xFFFDE047),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "LIGHT",
+            passiveName = "Kurama Kecil", passiveDesc = "HP <50%: sembuh 20 HP/dtk."
+        ),
+        CharacterDef(
+            id = CharacterId.SHISUI, name = "Shisui", spiritName = "Uchiha Shunshin • Hijau",
+            weaponName = "Tanto & Kotoamatsukami", roleSummary = "HP 1100 • Hindar 25% & Susanoo Hijau",
+            ultimateName = "SUSANOO HIJAU", ultimateDesc = "Kotoamatsukami 390 dmg + genjutsu total 2.5 dtk.",
+            skills = listOf(
+                SkillDef(1, "Body Flicker", 4.0f, "Tebas kilat 3x total 210 dmg"),
+                SkillDef(2, "Api Uchiha", 5.0f, "190 dmg + bakar 25/dtk 3 dtk"),
+                SkillDef(3, "Kotoamatsukami Kecil", 10.0f, "Bingung 3 dtk (1v1: diam 3 dtk + 120; bos 1.5)")
+            ),
+            maxHp = 1100, damageMultiplier = 1.0f, speedMultiplier = 1.22f, jumpMultiplier = 1.14f,
+            blockDamageFactor = 0.45f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF059669), glowColor = Color(0xFF34D399),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "FIRE",
+            passiveName = "Shunshin", passiveDesc = "25% peluang menghindari serangan."
+        ),
+        CharacterDef(
+            id = CharacterId.KILLER_BEE, name = "Killer Bee", spiritName = "Jinchuriki Ekor Delapan",
+            weaponName = "Tujuh Pedang & Tinta", roleSummary = "HP 1200 • Kebal Genjutsu & Mode Hachibi",
+            ultimateName = "MODE HACHIBI", ultimateDesc = "Pental 180 + 8 dtk (+40% dmg, perisai 300, S2 Bijuu 320).",
+            skills = listOf(
+                SkillDef(1, "7 Pedang", 5.0f, "Tebasan akrobatik total 230 dmg"),
+                SkillDef(2, "Lariat", 6.0f, "220 dmg pental jauh (Hachibi: Bijuu 320)"),
+                SkillDef(3, "Tinta Gurita", 7.0f, "150 dmg + buta 50% meleset 3 dtk")
+            ),
+            maxHp = 1200, damageMultiplier = 1.0f, speedMultiplier = 1.10f, jumpMultiplier = 1.08f,
+            blockDamageFactor = 0.42f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFFCA8A04), glowColor = Color(0xFF38BDF8),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "LIGHTNING",
+            passiveName = "Hachibi", passiveDesc = "Sembuh 18 HP/dtk & kebal semua genjutsu."
+        ),
+        CharacterDef(
+            id = CharacterId.TEMARI, name = "Temari", spiritName = "Kunoichi Kipas Raksasa",
+            weaponName = "Kipas Tiga Bulan", roleSummary = "HP 1100 • Kebal Jarak Jauh & Kirikiri Mai",
+            ultimateName = "KIRIKIRI MAI", ultimateDesc = "Kamatari 400 dmg (2v2 dua musuh 330 masing-masing).",
+            skills = listOf(
+                SkillDef(1, "Kipas Angin", 4.0f, "180 dmg dorong mundur"),
+                SkillDef(2, "Tornado", 7.0f, "220 dmg, lambat 40% 3 dtk (2v2 dua musuh)"),
+                SkillDef(3, "Jaring Angin", 6.0f, "200 dmg + berdarah 20/dtk 3 dtk")
+            ),
+            maxHp = 1100, damageMultiplier = 1.0f, speedMultiplier = 1.08f, jumpMultiplier = 1.08f,
+            blockDamageFactor = 0.44f, healPerSec = 0f, isPlayable = true, isCollab = true,
+            primaryColor = Color(0xFF7C3AED), glowColor = Color(0xFF4ADE80),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "WIND",
+            passiveName = "Angin", passiveDesc = "Damage serangan jarak jauh musuh ke Temari -30%."
+        )
     )
 
     val storyStages: List<StoryStageDef> get() = StoryDialogData.chapters

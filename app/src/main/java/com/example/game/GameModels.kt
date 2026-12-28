@@ -304,7 +304,24 @@ enum class ProjectileKind {
     GUDODAMA_ORB,
     KAMUI_SHURIKEN,
     WOOD_DRAGON_HEAD,
-    SEAL_CHAIN_PROJ
+    SEAL_CHAIN_PROJ,
+    // 28 Shippuden/Boruto Projectiles
+    SUIDANHA_WATER,
+    HIRAISHIN_KUNAI,
+    EXPLOSIVE_TAG,
+    PAPER_SHURIKEN,
+    WATER_SHARK,
+    CLAY_BIRD,
+    CLAY_SPIDER,
+    ASH_BONE,
+    YASAKA_MAGATAMA,
+    UZUHIKO_ORB,
+    VANISHING_RASENGAN,
+    DAIKOKUTEN_CUBE,
+    BLACK_ROD,
+    INK_BLAST,
+    WIND_FAN_WAVE,
+    FIRE_SHURIKEN
 }
 
 data class ArenaProjectile(
@@ -671,7 +688,54 @@ data class FighterState(
     val buddhaHitsLeft: Int = 0,
     val buddhaHitAcc: Float = 0f,
     val passiveEnergyAcc: Float = 0f,
-    val passiveHealAcc: Float = 0f
+    val passiveHealAcc: Float = 0f,
+    // === 28 Shippuden/Boruto Heroes Fields ===
+    val s28PassiveCd: Float = 0f,
+    val s28Stacks: Int = 0, // Jiraiya Energi Alam (0..3) / Deidara Seni Ledakan (0..3) / Guy Semangat (0..8)
+    val s28StackDecayTimer: Float = 0f,
+    val s28StoredChakra: Float = 0f, // Tsunade Byakugou stored chakra (0..400)
+    val s28HeartsLeft: Int = 5, // Kakuzu 5 hearts (revive up to 4 times)
+    val s28OneTimePassiveUsed: Boolean = false, // Orochimaru Ganti Kulit / Sasori Inti Boneka
+    val s28HiraishinMarkTimer: Float = 0f, // Marked by Tobirama/Minato Hiraishin
+    val s28HiraishinBySlot: Int = -1,
+    val s28HiraishinPendingX: Float = -1f, // Tobirama/Minato tap-again teleport kunai
+    val s28HiraishinPendingTimer: Float = 0f,
+    val s28KibakuTimer: Float = 0f, // Kibaku Fuda / Kertas Peledak countdown on target
+    val s28KibakuBySlot: Int = -1,
+    val s28KibakuDmg: Float = 0f,
+    val s28KibakuSplash: Float = 0f,
+    val s28RitualMarkTimer: Float = 0f, // Hidan blood ritual mark on enemy
+    val s28RitualBySlot: Int = -1,
+    val s28BleedTimer: Float = 0f,
+    val s28BleedDps: Float = 0f,
+    val s28BleedTickAcc: Float = 0f,
+    val s28NoSkillTimer: Float = 0f, // Neji 64/128 palms / Kawaki black rod
+    val s28NoUltTimer: Float = 0f, // Neji 128 palms
+    val s28DmgReducePct: Float = 0f, // Active defensive buff (0..1)
+    val s28DmgReduceTimer: Float = 0f,
+    val s28ReflectMeleeDmg: Float = 0f, // Jiraiya Hari Jizo reflect
+    val s28ModeTimer: Float = 0f, // Sage Mode / Byakugou Penuh / Karma / Kurama / Hachibi / Weights / Flying / Red Susanoo / etc.
+    val s28ModeKind: String = "", // "JIRAIYA_SAGE", "TSUNADE_BYAKUGOU", "ITACHI_SUSANOO", "KONAN_WING", "GAARA_BALL", "LEE_WEIGHTS", "NEJI_KAITEN", "HINATA_KAITEN", "KAGUYA_LAVA", "KAGUYA_ICE", "BORUTO_KARMA", "MITSUKI_SAGE", "KAWAKI_KARMA", "HIMAWARI_KURAMA", "BEE_HACHIBI", "GUY_EXHAUST"
+    val s28BuffDmgPct: Float = 0f,
+    val s28ModeHealPerSec: Float = 0f,
+    val s28ModeTickAcc: Float = 0f,
+    val s28NextHitBoostPct: Float = 0f, // Tobirama/Minato/Sarada post-teleport/dodge melee boost
+    val s28NextHitBoostTimer: Float = 0f,
+    val s28AmaterasuEyeBleedTimer: Float = 0f, // Itachi bleeding left eye VFX
+    val s28TsukuyomiTimer: Float = 0f, // Itachi/Shisui/Ohirume genjutsu moon overlay
+    val s28SusanooRedTimer: Float = 0f, // Itachi Red Susanoo visual
+    val s28SusanooGreenTimer: Float = 0f, // Shisui Green Susanoo visual
+    val s28DomeTimer: Float = 0f, // Kisame Water Dome
+    val s28DomeTickAcc: Float = 0f,
+    val s28ShadowBindTimer: Float = 0f, // Shikamaru shadow bind (cannot move or attack)
+    val s28ShikamaruIqTimer: Float = 0f, // Shikamaru 200 IQ -30% next enemy skill dmg
+    val s28SkillBoostNextPct: Float = 0f, // Jiraiya 3-stack +50% next skill
+    val s28FlyTimer: Float = 0f, // Konan flying (immune melee)
+    val s28ImmortalOneHpTimer: Float = 0f, // Tsunade Ulti 10s can't drop below 1 HP
+    val s28YasakaVfxTimer: Float = 0f, // Itachi Yasaka Magatama projectile burst VFX
+    val s28GuyDragonVfxTimer: Float = 0f, // Might Guy Night Guy crimson dragon VFX
+    val s28ChibakuVfxTimer: Float = 0f, // Pain Chibaku Tensei sphere VFX
+    val s28OhirumeVfxTimer: Float = 0f // Sarada Ohirume black gravity sphere VFX
 )
 
 data class MinionEntity(

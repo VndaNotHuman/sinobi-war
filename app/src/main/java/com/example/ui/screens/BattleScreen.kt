@@ -645,14 +645,63 @@ fun BattleScreen(
                             }
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            if (snapshot.p1.characterId == CharacterId.OBITO) {
-                                StatusMiniBadge("KAMUI ${snapshot.p1.obitoKamuiCharges}/3", Color(0xFFEA580C))
+                            val p1 = snapshot.p1
+                            if (p1.characterId == CharacterId.OBITO) {
+                                StatusMiniBadge("KAMUI ${p1.obitoKamuiCharges}/3", Color(0xFFEA580C))
                             }
-                            if (snapshot.p1.characterId == CharacterId.KAKASHI && snapshot.p1.kakashiUpgradeTimer > 0f) {
-                                StatusMiniBadge("★ UPG ${snapshot.p1.kakashiUpgradeTimer.toInt() + 1}s", GoldCoin)
+                            if (p1.characterId == CharacterId.KAKASHI && p1.kakashiUpgradeTimer > 0f) {
+                                StatusMiniBadge("★ UPG ${p1.kakashiUpgradeTimer.toInt() + 1}s", GoldCoin)
                             }
-                            if (snapshot.p1.summonLockTimer > 0f) {
-                                StatusMiniBadge("SUMMON KUNCI ${snapshot.p1.summonLockTimer.toInt() + 1}s", Color(0xFFEF4444))
+                            if (p1.characterId == CharacterId.JIRAIYA) {
+                                if (p1.s28SkillBoostNextPct > 0f) {
+                                    StatusMiniBadge("ALAM +50%!", Color(0xFF4ADE80))
+                                } else {
+                                    StatusMiniBadge("ALAM ${p1.s28Stacks}/3", Color(0xFFF59E0B))
+                                }
+                            }
+                            if (p1.characterId == CharacterId.TSUNADE) {
+                                StatusMiniBadge("BYAKUGOU ${p1.s28StoredChakra.toInt()}/400", Color(0xFFA855F7))
+                            }
+                            if (p1.characterId == CharacterId.KAKUZU) {
+                                StatusMiniBadge("JANTUNG ${p1.s28HeartsLeft}/5", Color(0xFFEF4444))
+                            }
+                            if (p1.characterId == CharacterId.DEIDARA && p1.s28Stacks > 0) {
+                                StatusMiniBadge("BOM +${p1.s28Stacks * 10}%", Color(0xFFFDE047))
+                            }
+                            if (p1.characterId == CharacterId.MIGHT_GUY && p1.s28Stacks > 0) {
+                                StatusMiniBadge("SEMANGAT +${(p1.s28Stacks * 5).coerceAtMost(40)}%", Color(0xFFEF4444))
+                            }
+                            if (p1.s28FlyTimer > 0f) {
+                                StatusMiniBadge("TERBANG ${p1.s28FlyTimer.toInt() + 1}s", Color(0xFF93C5FD))
+                            }
+                            if (p1.s28SusanooRedTimer > 0f) {
+                                StatusMiniBadge("SUSANOO ${p1.s28SusanooRedTimer.toInt() + 1}s", Color(0xFFFF2E63))
+                            }
+                            if (p1.s28SusanooGreenTimer > 0f) {
+                                StatusMiniBadge("SUSANOO ${p1.s28SusanooGreenTimer.toInt() + 1}s", Color(0xFF4ADE80))
+                            }
+                            if (p1.s28ModeTimer > 0f && p1.s28ModeKind.isNotEmpty() && p1.s28ModeKind != "GUY_EXHAUST") {
+                                val modeLabel = when (p1.s28ModeKind) {
+                                    "JIRAIYA_SAGE" -> "SAGE"
+                                    "TSUNADE_BYAKUGOU" -> "BYAKUGOU"
+                                    "GAARA_BALL" -> "BOLA PASIR"
+                                    "LEE_WEIGHTS" -> "TANPA BEBAN"
+                                    "BORUTO_KARMA" -> "KARMA"
+                                    "MITSUKI_SAGE" -> "SAGE ULAR"
+                                    "KAWAKI_KARMA" -> "KARMA"
+                                    "HIMAWARI_KURAMA" -> "KURAMA"
+                                    "BEE_HACHIBI" -> "HACHIBI"
+                                    "KAGUYA_LAVA" -> "LAVA"
+                                    "KAGUYA_ICE" -> "ES"
+                                    else -> "MODE"
+                                }
+                                StatusMiniBadge("$modeLabel ${p1.s28ModeTimer.toInt() + 1}s", p1.auraColor)
+                            }
+                            if (snapshot.p2.s28RitualMarkTimer > 0f && p1.characterId == CharacterId.HIDAN) {
+                                StatusMiniBadge("RITUAL ${snapshot.p2.s28RitualMarkTimer.toInt() + 1}s", Color(0xFFDC2626))
+                            }
+                            if (p1.summonLockTimer > 0f) {
+                                StatusMiniBadge("SUMMON KUNCI ${p1.summonLockTimer.toInt() + 1}s", Color(0xFFEF4444))
                             }
                             if (snapshot.p2.summonLockTimer > 0f) {
                                 StatusMiniBadge("MUSUH KUNCI ${snapshot.p2.summonLockTimer.toInt() + 1}s", GoldCoin)

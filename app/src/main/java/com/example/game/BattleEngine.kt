@@ -671,6 +671,7 @@ class BattleEngine(
         // Tick 8 new characters' passives, shields, revives, chains, Gudodama, Shinju, Buddha!
         for (s in 0..3) {
             NewEightHeroesKit.tickAllNewEffects(s, fighters, clones, particles, texts, beams, dt) { nextId++ }
+            Shippuden28Kit.tickEffects(s, fighters, clones, particles, texts, dt) { nextId++ }
         }
         if (isDuoMode) {
             HeroKitExtensions.splitExpiredFusion(0, fighters, texts) { nextId++ }
@@ -791,9 +792,12 @@ class BattleEngine(
                 val away = if (nearest != null && f.x < nearest.x) -1f else 1f
                 inputs[s] = BattleInput(moveX = away)
             }
-            // Hard locks: sleep (Mugen Tsukuyomi), banish (Kakashi Kamui), kamuiHide (Obito passive), morvaReviving, Jusin meditating Ult!
-            if (f.sleepTimer > 0f || f.banishTimer > 0f || f.kamuiHideTimer > 0f || f.morvaRevivingTimer > 0f || f.karmaUltTimer > 0f) {
+            // Hard locks: sleep (Mugen Tsukuyomi), banish (Kakashi Kamui), kamuiHide (Obito passive), morvaReviving, Jusin meditating Ult, Shikamaru Shadow Bind!
+            if (f.sleepTimer > 0f || f.banishTimer > 0f || f.kamuiHideTimer > 0f || f.morvaRevivingTimer > 0f || f.karmaUltTimer > 0f || f.s28ShadowBindTimer > 0f) {
                 inputs[s] = BattleInput()
+            } else if (f.s28ModeKind == "GAARA_BALL" && f.s28ModeTimer > 0f) {
+                // While inside Sand Ball, lock movement/attacks but still allow S3 tap-again to exit
+                inputs[s] = BattleInput(skill3Pressed = inputs[s].skill3Pressed)
             }
         }
         // AI Auto-Fusion in 2v2!
@@ -843,8 +847,19 @@ class BattleEngine(
                 else -> 0 to 0f
             }
             if (skillSlot > 0) {
-                // Kakashi Copy Ninja passive: notify enemy Kakashi whenever S1-S3 is used!
+                // Kakashi Copy Ninja passive & S28 Shikamaru/Boruto/Kawaki reactive passives
                 NewEightHeroesKit.notifyEnemySkillUsed(s, skillSlot, fighters, texts) { nextId++ }
+                Shippuden28Kit.notifyEnemySkillCast(s, fighters, texts) { nextId++ }
+                val handledS28 = Shippuden28Kit.handleSkill(
+                    slot = s, skillSlot = skillSlot, fighters = fighters,
+                    clones = clones, projectiles = projectiles, beams = beams,
+                    particles = particles, texts = texts, nextId = { nextId++ }
+                )
+                if (handledS28) {
+                    shake = max(shake, 9f)
+                    sfx?.playDash()
+                    continue
+                }
                 val handledNew = NewEightHeroesKit.handleNewHeroSkill(
                     slot = s, skillSlot = skillSlot, fighters = fighters,
                     clones = clones, projectiles = projectiles, beams = beams,
@@ -944,6 +959,28 @@ class BattleEngine(
             val allySlot = if (isDuoMode) when (s) { 0 -> 2; 2 -> 0; 1 -> 3; else -> 1 } else -1
             val ally = if (allySlot in 0..3) fighters[allySlot] else null
             val def = GameData.getCharacter(f.characterId)
+            if (f.characterId in Shippuden28Kit.HERO_SET) {
+                fighters[s] = f.copy(
+                    energy = 0f, action = FighterAction.ULTIMATE, actionTimer = 0f,
+                    actionDuration = 0.78f, ultCutsceneTimer = 1.25f, usedUltimateThisMatch = true,
+                    vx = 0f
+                )
+                Shippuden28Kit.handleUltimate(
+                    slot = s, fighters = fighters, clones = clones, projectiles = projectiles,
+                    beams = beams, particles = particles, texts = texts, nextId = { nextId++ }
+                )
+                sfx?.playElementUlt(def.element)
+                if (s == 0 && mode != GameMode.AI_VS_AI && mode != GameMode.DUO_AI_VS_AI) totalUltimatesByPlayer++
+                ultOverlayTimer = 1.25f
+                ultCasterSlot = s
+                ultCasterChar = f.characterId
+                ultCasterRarity = f.skinRarity
+                ultCasterColor = f.auraColor
+                ultTitle = def.ultimateName
+                shake = 22f
+                bannerText = def.ultimateName
+                break
+            }
             if (f.characterId in NewEightHeroesKit.NEW_EIGHT_SET) {
                 fighters[s] = f.copy(
                     energy = 0f, action = FighterAction.ULTIMATE, actionTimer = 0f,
@@ -1006,9 +1043,14 @@ class BattleEngine(
             if (attacker.isDead) continue
             val targetSlot = findNearestEnemySlot(s, fighters) ?: continue
             val defender = fighters[targetSlot] ?: continue
+            val prevHp = defender.hp
+            val prevShield = defender.genericShieldHp + defender.bimoShieldHp
             val res = resolveAttackHit(attacker, defender, particles, slashes, texts, desks, if (s == 0) minions else mutableListOf(), cracks, clones)
             fighters[s] = res.attacker
             fighters[targetSlot] = res.defender
+            if (!defender.isBlocking && (res.defender.hp < prevHp || (res.defender.genericShieldHp + res.defender.bimoShieldHp) < prevShield)) {
+                Shippuden28Kit.onMeleeHitDealt(s, targetSlot, fighters, texts) { nextId++ }
+            }
             shake = max(shake, res.shake)
         }
 
@@ -1221,7 +1263,7 @@ class BattleEngine(
         var bestDist = Float.MAX_VALUE
         for (i in 0..3) {
             val other = fighters[i] ?: continue
-            if (other.isDead || other.team == me.team || NewEightHeroesKit.isUntargetable(other)) continue
+            if (other.isDead || other.team == me.team || Shippuden28Kit.isTargetHiddenFrom(other, me)) continue
             val d = abs(other.x - me.x)
             if (d < bestDist) { bestDist = d; bestSlot = i }
         }
@@ -1450,22 +1492,24 @@ class BattleEngine(
                 }.minByOrNull { s -> abs((fighters[s]?.x ?: 0f) - cl.x) }
                 val tgt = targetSlot?.let { fighters[it] }
                 val ownerDead = fighters.getOrNull(cl.ownerSlot)?.isDead == true
-                if (ownerDead && cl.kind in NewEightHeroesKit.SUMMON_KINDS) { clIter.remove(); continue }
-                val isPersistent = cl.kind == "CACA_SUMMON" || cl.kind == "KIRA_MIRROR" || cl.kind == "INK_WOLF" ||
+                if (ownerDead && (cl.kind in NewEightHeroesKit.SUMMON_KINDS || cl.kind in Shippuden28Kit.S28_SUMMON_KINDS)) { clIter.remove(); continue }
+                val isS28Summon = cl.kind in Shippuden28Kit.S28_SUMMON_KINDS
+                val isPersistent = isS28Summon || cl.kind == "CACA_SUMMON" || cl.kind == "KIRA_MIRROR" || cl.kind == "INK_WOLF" ||
                     cl.kind == "MORVA_ANGEL" || cl.kind == "ZETSU_PUTIH" || cl.kind == "MADARA_CLONE" ||
                     cl.kind == "WOOD_GOLEM" || (cl.isNaruto && cl.maxLife > 3f)
                 val nextVx = if (isPersistent && tgt != null) {
                     val d = tgt.x - cl.x
-                    if (abs(d) > 46f) (if (d >= 0) 1f else -1f) * (if (cl.kind == "MORVA_ANGEL") 245f else 210f) else 0f
+                    if (abs(d) > 46f) (if (d >= 0) 1f else -1f) * (if (cl.kind == "MORVA_ANGEL" || cl.kind == "CLAY_DRAGON") 245f else 210f) else 0f
                 } else cl.vx
                 val nextFacing = if (tgt != null) (if (tgt.x >= cl.x) 1 else -1) else cl.facing
                 val nx = (cl.x + nextVx * dt).coerceIn(worldMinX, worldMaxX)
-                val ny = if (cl.kind == "MORVA_ANGEL") 72f + sin((life * 5f + cl.id).toDouble()).toFloat() * 14f else max(0f, cl.y + cl.vy * dt)
+                val ny = if (cl.kind == "MORVA_ANGEL" || cl.kind == "CLAY_DRAGON") 72f + sin((life * 5f + cl.id).toDouble()).toFloat() * 14f else max(0f, cl.y + cl.vy * dt)
                 var atkCd = max(0f, cl.attackCooldown - dt)
                 var skCd = max(0f, cl.skillCooldown - dt)
                 var hitApplied = cl.hitApplied
                 val ctrlTimer = max(0f, cl.controlledTimer - dt)
-                val canAttack = if (isPersistent) atkCd <= 0f else !hitApplied
+                // S28 summons deal their exact 3-second effects inside Shippuden28Kit.tickEffects
+                val canAttack = !isS28Summon && if (isPersistent) atkCd <= 0f else !hitApplied
                 if (canAttack) {
                     val casterMult = fighters.getOrNull(cl.ownerSlot)?.damageBonusMult ?: 1f
                     for (s in 0..3) {
@@ -1557,8 +1601,23 @@ class BattleEngine(
                 val t = fighters[s] ?: continue
                 if (t.isDead || t.team == pr.ownerTeam) continue
                 if (abs(nx - t.x) < pr.radius + 32f && abs(ny - (t.y + 52f)) < pr.radius + 52f) {
+                    // S28 visual projectiles already dealt exact damage in Shippuden28Kit
+                    val isS28VisualProj = pr.kind == ProjectileKind.SUIDANHA_WATER || pr.kind == ProjectileKind.HIRAISHIN_KUNAI ||
+                        pr.kind == ProjectileKind.EXPLOSIVE_TAG || pr.kind == ProjectileKind.PAPER_SHURIKEN ||
+                        pr.kind == ProjectileKind.WATER_SHARK || pr.kind == ProjectileKind.CLAY_BIRD ||
+                        pr.kind == ProjectileKind.CLAY_SPIDER || pr.kind == ProjectileKind.ASH_BONE ||
+                        pr.kind == ProjectileKind.YASAKA_MAGATAMA || pr.kind == ProjectileKind.UZUHIKO_ORB ||
+                        pr.kind == ProjectileKind.VANISHING_RASENGAN || pr.kind == ProjectileKind.DAIKOKUTEN_CUBE ||
+                        pr.kind == ProjectileKind.BLACK_ROD || pr.kind == ProjectileKind.INK_BLAST ||
+                        pr.kind == ProjectileKind.WIND_FAN_WAVE || pr.kind == ProjectileKind.FIRE_SHURIKEN
+                    if (isS28VisualProj) {
+                        spawnBurst(particles, nx, ny, pr.color, 8)
+                        hitAny = true
+                        if (!pr.pierce) break
+                        continue
+                    }
                     val isUlt = pr.kind == ProjectileKind.RASENSHURIKEN
-                    val res = applyDamage(t, pr.damage, if (pr.vx >= 0) 1 else -1, pr.knockHeavy, particles, texts, "-${pr.damage.toInt()}", isUltimate = isUlt, customColor = pr.color)
+                    val res = applyDamage(t, pr.damage, if (pr.vx >= 0) 1 else -1, pr.knockHeavy, particles, texts, "-${pr.damage.toInt()}", isUltimate = isUlt, customColor = pr.color, isRanged = true)
                         .let { if (pr.applySlow) it.copy(slowTimer = max(it.slowTimer, 2.5f)) else it }
                     fighters[s] = res
                     fighters[pr.ownerSlot] = addComboAndDamage(fighters[pr.ownerSlot]!!, pr.damage.toInt(), texts)
@@ -1754,7 +1813,7 @@ class BattleEngine(
     }
 
     private fun canTriggerUltimate(f: FighterState): Boolean {
-        return f.energy >= 100f && f.freezeTimer <= 0f && f.stunTimer <= 0f && f.hitstunTimer <= 0f && f.action != FighterAction.FALL && f.action != FighterAction.ULTIMATE
+        return f.energy >= 100f && f.freezeTimer <= 0f && f.stunTimer <= 0f && f.hitstunTimer <= 0f && f.s28NoUltTimer <= 0f && f.action != FighterAction.FALL && f.action != FighterAction.ULTIMATE
     }
 
     private data class UltResult(val caster: FighterState, val target: FighterState, val overlayDuration: Float, val title: String)
@@ -2016,9 +2075,11 @@ class BattleEngine(
                 dmg *= 0.5f; newAttacker = newAttacker.copy(hp = (newAttacker.hp - 18f).coerceAtLeast(1f))
                 texts.add(FloatingText(nextId++, "PANTUL!", newDefender.x, newDefender.y + 130f, GoldCoin, 0.95f))
             }
+            val (s28AdjDmg, s28Pierces) = Shippuden28Kit.modifyMeleeHit(attacker, newDefender, dmg)
+            dmg = s28AdjDmg
             val finalDmg = dmg.coerceIn(1f, 400f)
             val label = when { blocked -> "BLOK -${finalDmg.toInt()}"; ezaBonus > 1f -> "x1.3 -${finalDmg.toInt()}!"; else -> "-${finalDmg.toInt()}" }
-            newDefender = applyDamage(newDefender, finalDmg, attacker.facing, isKick, particles, texts, label, blocked = blocked)
+            newDefender = applyDamage(newDefender, finalDmg, attacker.facing, isKick, particles, texts, label, blocked = blocked, piercesShield = s28Pierces)
             if (!blocked && attacker.bossPhase == 3) newDefender = newDefender.copy(burnTimer = max(newDefender.burnTimer, 5.0f))
 
             if (!blocked) {
@@ -2027,7 +2088,9 @@ class BattleEngine(
                 newDefender = pd
             }
 
-            newAttacker = addComboAndDamage(newAttacker.copy(energy = (newAttacker.energy + 9f * newAttacker.energyGainMult).coerceAtMost(100f)), finalDmg.toInt(), texts)
+            // Rock Lee gains 2x Chakra (ult bar) from melee hits!
+            val leeEnergyMult = if (newAttacker.characterId == CharacterId.ROCK_LEE) 2.0f else 1.0f
+            newAttacker = addComboAndDamage(newAttacker.copy(energy = (newAttacker.energy + 9f * newAttacker.energyGainMult * leeEnergyMult).coerceAtMost(100f)), finalDmg.toInt(), texts)
             shake = if (isKick) 9.5f else 5f
         } else sfx?.playMiss()
         return HitResolution(newAttacker, newDefender, shake)
@@ -2037,13 +2100,44 @@ class BattleEngine(
         defender: FighterState, dmg: Float, knockDir: Int, isHeavy: Boolean,
         particles: MutableList<Particle>, texts: MutableList<FloatingText>, label: String,
         blocked: Boolean = false, isUltimate: Boolean = false, customColor: Color? = null,
-        maxCap: Float = if (isUltimate) 500f else 400f
+        maxCap: Float = if (isUltimate) 500f else 400f,
+        isRanged: Boolean = false,
+        piercesShield: Boolean = false
     ): FighterState {
-        // Kian super armor: -50% damage taken & uninterruptible!
         // Pasir sandBodyTimer: intangible evade!
         if (defender.sandBodyTimer > 0f && !isUltimate) {
             texts.add(FloatingText(nextId++, "PASIR!", defender.x, defender.y + 124f, Color(0xFFFDE047), 0.9f))
             return defender
+        }
+        // Konan flying: immune to melee/non-ranged non-ult hits!
+        if (defender.s28FlyTimer > 0f && !isRanged && !isUltimate) {
+            texts.add(FloatingText(nextId++, "TERBANG!", defender.x, defender.y + 128f, Color(0xFF93C5FD), 0.9f))
+            return defender
+        }
+        // Gaara Sand Ball invulnerability!
+        if (defender.s28ModeKind == "GAARA_BALL" && defender.s28ModeTimer > 0f) {
+            texts.add(FloatingText(nextId++, "BOLA PASIR!", defender.x, defender.y + 128f, Color(0xFFFCD34D), 0.95f))
+            return defender
+        }
+        // Passive dodges for S28 heroes against core/monster attacks
+        if (!blocked && !isUltimate) {
+            val s28Dodge = when {
+                defender.characterId == CharacterId.KONAN -> 0.20f
+                defender.characterId == CharacterId.SHISUI -> 0.25f
+                defender.characterId == CharacterId.SARADA -> 0.20f
+                defender.s28ModeKind == "LEE_WEIGHTS" && defender.s28ModeTimer > 0f -> 0.20f
+                else -> 0f
+            }
+            if (s28Dodge > 0f && Random.nextFloat() < s28Dodge) {
+                texts.add(FloatingText(nextId++, "HINDAR!", defender.x, defender.y + 132f, Color(0xFFE0F2FE), 0.95f))
+                return if (defender.characterId == CharacterId.SARADA) {
+                    defender.copy(s28NextHitBoostPct = 0.40f, s28NextHitBoostTimer = 4.0f)
+                } else defender
+            }
+            if (defender.characterId == CharacterId.GAARA && defender.s28PassiveCd <= 0f) {
+                texts.add(FloatingText(nextId++, "PASIR TAHAN!", defender.x, defender.y + 132f, Color(0xFFFCD34D), 0.95f))
+                return defender.copy(s28PassiveCd = 8.0f)
+            }
         }
         // Untargetable states (Kamui vanish, Banish, Morva reviving) take 0 damage!
         if (NewEightHeroesKit.isUntargetable(defender)) return defender
@@ -2052,22 +2146,27 @@ class BattleEngine(
         if (defender.kuramaModeTimer > 0f) adjDmg *= 0.85f
         if (defender.susanooTimer > 0f) adjDmg *= 0.75f
         if (defender.blueSusanooTimer > 0f) adjDmg *= 0.60f
-        // Deleted legacy hero vulnerabilities removed
+        if (defender.characterId == CharacterId.GAARA) adjDmg *= 0.75f
+        if (defender.characterId == CharacterId.TEMARI && isRanged) adjDmg *= 0.70f
+        if (defender.s28DmgReduceTimer > 0f && defender.s28DmgReducePct > 0f) adjDmg *= (1f - defender.s28DmgReducePct)
+        if (defender.s28SusanooRedTimer > 0f) adjDmg *= 0.50f
+        var iqConsumed = false
+        if (defender.s28ShikamaruIqTimer > 0f && !isUltimate) { adjDmg *= 0.70f; iqConsumed = true }
 
         // Dalang mind-control break if taking >= 150 dmg
         val nextDalangDmg = if (defender.dalangControllingTimer > 0f) defender.dalangControlDmgTaken + adjDmg else 0f
         val brokeControl = defender.dalangControllingTimer > 0f && nextDalangDmg >= 150f
 
-        // Generic Shield (Jusin/Sera/Damar/Obito) & Bimo 200 HP brown shield absorb damage before HP!
+        // Generic Shield & Bimo shield absorb damage unless bypassed (Neji)
         var genShieldLeft = defender.genericShieldHp
-        if (genShieldLeft > 0f) {
+        if (genShieldLeft > 0f && !piercesShield) {
             val absorbed = min(genShieldLeft, adjDmg)
             genShieldLeft -= absorbed
             adjDmg -= absorbed
             if (absorbed > 0f) texts.add(FloatingText(nextId++, "PERISAI -${absorbed.toInt()}", defender.x, defender.y + 104f, Color(0xFF38BDF8), 0.9f))
         }
         var shieldLeft = defender.bimoShieldHp
-        if (shieldLeft > 0f) {
+        if (shieldLeft > 0f && !piercesShield) {
             val absorbed = min(shieldLeft, adjDmg)
             shieldLeft -= absorbed
             adjDmg -= absorbed
@@ -2090,6 +2189,33 @@ class BattleEngine(
                 texts.add(FloatingText(nextId++, "KAMUI +300 HP!", defender.x, 168f, Color(0xFFEA580C), 1.25f))
             }
         }
+        // S28 durability passives (Hidan 1 HP, Tsunade 1 HP, Kakuzu 5 Hearts, Orochimaru/Sasori low-HP trigger)
+        var nextHearts = defender.s28HeartsLeft
+        var nextOneTime = defender.s28OneTimePassiveUsed
+        val nextStoredChakra = if (defender.characterId == CharacterId.TSUNADE) (defender.s28StoredChakra + adjDmg * 0.20f).coerceAtMost(400f) else defender.s28StoredChakra
+        val nextGuyStacks = if (defender.characterId == CharacterId.MIGHT_GUY) (defender.s28Stacks + 1).coerceAtMost(8) else defender.s28Stacks
+        val nextGuyDecay = if (defender.characterId == CharacterId.MIGHT_GUY) 5.0f else defender.s28StackDecayTimer
+        if (defender.characterId == CharacterId.HIDAN && nextHp <= 0f && (!isUltimate || defender.hp >= 100f)) {
+            nextHp = 1f
+            texts.add(FloatingText(nextId++, "ABADI 1 HP!", defender.x, defender.y + 136f, Color(0xFFFCA5A5), 1.05f))
+        }
+        if (defender.s28ImmortalOneHpTimer > 0f && nextHp <= 0f) {
+            nextHp = 1f
+            texts.add(FloatingText(nextId++, "BYAKUGOU 1 HP!", defender.x, defender.y + 136f, Color(0xFF86EFAC), 1.0f))
+        }
+        if (defender.characterId == CharacterId.KAKUZU && nextHp <= 0f && nextHearts > 1) {
+            nextHearts--; nextHp = 400f.coerceAtMost(defender.maxHp)
+            texts.add(FloatingText(nextId++, "JANTUNG PECAH! ($nextHearts/5)", defender.x, defender.y + 144f, Color(0xFFBEF264), 1.15f))
+        }
+        if (defender.characterId == CharacterId.OROCHIMARU && !nextOneTime && nextHp in 1f..299f) {
+            nextOneTime = true; nextHp = (nextHp + 250f).coerceAtMost(defender.maxHp)
+            texts.add(FloatingText(nextId++, "GANTI KULIT +250!", defender.x, defender.y + 140f, Color(0xFFD8B4FE), 1.1f))
+        }
+        if (defender.characterId == CharacterId.SASORI && !nextOneTime && nextHp in 1f..199f) {
+            nextOneTime = true; nextHp = (nextHp + 200f).coerceAtMost(defender.maxHp)
+            texts.add(FloatingText(nextId++, "INTI BONEKA +200!", defender.x, defender.y + 140f, Color(0xFFFB7185), 1.1f))
+        }
+
         val noKnock = defender.rootTimer > 0f || defender.armorTimer > 0f || defender.freezeTimer > 0f || defender.sageModeTimer > 0f || defender.juubiModeTimer > 0f
         val kbVx = if (noKnock) 0f else if (blocked) knockDir * 90f else if (isHeavy) knockDir * 290f else knockDir * 130f
         val kbVy = if (!blocked && isHeavy && !noKnock) 200f else defender.vy
@@ -2110,7 +2236,10 @@ class BattleEngine(
             dalangControlDmgTaken = if (brokeControl) 0f else nextDalangDmg,
             dalangControllingTimer = if (brokeControl) 0f else defender.dalangControllingTimer,
             morvaRevived = nextRevived, morvaRevivingTimer = nextReviving,
-            obitoKamuiCharges = obitoCharges, obitoLowHpKamuiUsed = obitoLowUsed, kamuiHideTimer = kamuiHide
+            obitoKamuiCharges = obitoCharges, obitoLowHpKamuiUsed = obitoLowUsed, kamuiHideTimer = kamuiHide,
+            s28HeartsLeft = nextHearts, s28OneTimePassiveUsed = nextOneTime,
+            s28StoredChakra = nextStoredChakra, s28Stacks = nextGuyStacks, s28StackDecayTimer = nextGuyDecay,
+            s28ShikamaruIqTimer = if (iqConsumed) 0f else defender.s28ShikamaruIqTimer
         )
         return resDef
     }
@@ -2176,7 +2305,7 @@ class BattleEngine(
             triggerKakashiCopy(slot)
         }
 
-        if (bot.energy >= 100f) { aiInputs[slot] = BattleInput(ultimatePressed = true); return AiResult(aiInputs[slot], newBot) }
+        if (bot.energy >= 100f && bot.s28NoUltTimer <= 0f) { aiInputs[slot] = BattleInput(ultimatePressed = true); return AiResult(aiInputs[slot], newBot) }
 
         val dist = abs(target.x - bot.x)
         val dirTo = if (target.x >= bot.x) 1f else -1f
@@ -2198,6 +2327,9 @@ class BattleEngine(
         val canUseSkills = bot.monsterId == null || bot.monsterId == "pain_tendo_boss" || bot.monsterId == "madara_edo_tensei" || bot.monsterId == "obito_topeng_putih"
         if (canUseSkills && aiSkillCooldownTry[slot] <= 0f) {
             aiSkillCooldownTry[slot] = 1.4f + Random.nextFloat() * 1.1f
+            Shippuden28Kit.pickSmartAiSkill(bot, target, dist)?.let { smart ->
+                aiInputs[slot] = smart; return AiResult(smart, newBot)
+            }
             if (bot.characterId == CharacterId.SAKURA && hpRatio < 0.65f && bot.skill3Cooldown <= 0f) {
                 aiInputs[slot] = BattleInput(skill3Pressed = true); return AiResult(aiInputs[slot], newBot)
             }

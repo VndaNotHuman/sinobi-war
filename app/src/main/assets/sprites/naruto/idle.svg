@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="96" viewBox="0 0 576 96">
+<title>Naruto idle sprite sheet — 6 frames, 96x96 cells</title>
+<defs><g id="n">
+<path d="M43 65L39 78L34 84L29 86M51 65L54 78L61 84L67 85" fill="none" stroke="#1c1823" stroke-width="8" stroke-linecap="round"/>
+<path d="M43 65L39 78L34 84M51 65L54 78L61 84" fill="none" stroke="#ee691c" stroke-width="5"/>
+<path d="M40 45L32 53L30 61M55 45L63 52L64 60" fill="none" stroke="#1c1823" stroke-width="8" stroke-linecap="round"/>
+<path d="M40 45L32 53L30 61" fill="none" stroke="#ee691c" stroke-width="5" stroke-linecap="round"/><path d="M55 45L63 52L64 60" fill="none" stroke="#ff912d" stroke-width="5" stroke-linecap="round"/>
+<rect x="37" y="39" width="21" height="29" rx="5" fill="#1c1823"/><rect x="40" y="41" width="15" height="25" rx="3" fill="#ee691c"/><path d="M40 53H55V61H40" fill="#ff912d"/><path d="M48 42V65" stroke="#273a5b" stroke-width="3"/>
+<path d="M45 35H52V43H45" fill="#f5be91" stroke="#1c1823" stroke-width="2"/><ellipse cx="49" cy="27" rx="10" ry="12" fill="#f5be91" stroke="#1c1823" stroke-width="3"/>
+<path d="M40 25L38 18L43 20L44 12L49 18L54 11L55 20L61 17L57 27L42 27Z" fill="#fac42d" stroke="#1c1823" stroke-width="3" stroke-linejoin="round"/><path d="M44 20L46 16L48 21M53 20L55 15" stroke="#ffe15c" stroke-width="2" fill="none"/>
+<path d="M41 24H57V29H41Z" fill="#273a5b" stroke="#1c1823" stroke-width="2"/><rect x="47" y="24" width="6" height="5" fill="#9baebe"/><path d="M53 31H56M42 32L46 31M42 34L46 33M42 36L46 35" stroke="#1c1823" stroke-width="1.5"/>
+<path d="M41 26L36 30L39 31L43 28" fill="#2a6ab4" stroke="#1c1823" stroke-width="1.5"/><rect x="52" y="58" width="5" height="6" fill="#273a5b" stroke="#1c1823" stroke-width="1.5"/>
+</g></defs>
+<use href="#n"/><use href="#n" x="96"/><use href="#n" x="192"/><use href="#n" x="288"/><use href="#n" x="384"/><use href="#n" x="480"/>
+</svg>

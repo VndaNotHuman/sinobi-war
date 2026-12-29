@@ -11,5 +11,10 @@
 <path d="M41 24H57V29H41Z" fill="#273a5b" stroke="#1c1823" stroke-width="2"/><rect x="47" y="24" width="6" height="5" fill="#9baebe"/><path d="M53 31H56M42 32L46 31M42 34L46 33M42 36L46 35" stroke="#1c1823" stroke-width="1.5"/>
 <path d="M41 26L36 30L39 31L43 28" fill="#2a6ab4" stroke="#1c1823" stroke-width="1.5"/><rect x="52" y="58" width="5" height="6" fill="#273a5b" stroke="#1c1823" stroke-width="1.5"/>
 </g></defs>
-<use href="#n"/><use href="#n" x="96"/><use href="#n" x="192"/><use href="#n" x="288"/><use href="#n" x="384"/><use href="#n" x="480"/>
+<g transform="translate(0 0)"><use href="#n"/></g>
+<g transform="translate(96 -1)"><use href="#n"/></g>
+<g transform="translate(192 -2)"><use href="#n"/></g>
+<g transform="translate(288 -1)"><use href="#n"/></g>
+<g transform="translate(384 0)"><use href="#n"/></g>
+<g transform="translate(480 1)"><use href="#n"/></g>
 </svg>

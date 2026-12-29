@@ -161,7 +161,9 @@ fun DrawScope.drawSegmentedFighter(
     }
 
     // All playable & ninja fighters use the segmented shinobi rig
-    drawHumanSegmentedRig(cx, drawFeetY, u, f, animTime, forcedKneelByEza)
+    if (f.characterId != CharacterId.EZA || !drawEzaSprite(cx, drawFeetY, u, f, animTime)) {
+        drawHumanSegmentedRig(cx, drawFeetY, u, f, animTime, forcedKneelByEza)
+    }
 
     // Fire shield dome (Raka S3)
     if (f.fireShieldTimer > 0f) {

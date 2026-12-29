@@ -50,7 +50,7 @@ fun DrawScope.drawEzaSprite(cx: Float, feetY: Float, u: Float, f: FighterState, 
     // Tinggi berdiri sprite 50 px, disamakan dengan tinggi karakter lama (sekitar 97u).
     val px = 1.95f * u
     val size = (CELL * px).roundToInt()
-    val tint = if (f.hitFlashTimer > 0f) Color.White else Color(0xFFB388FF)
+    val flashFilter = if (f.hitFlashTimer > 0f) ColorFilter.tint(Color.White, BlendMode.SrcAtop) else null
 
     scale(scaleX = f.facing.toFloat(), scaleY = 1f, pivot = Offset(cx, feetY)) {
         drawImage(
@@ -59,7 +59,7 @@ fun DrawScope.drawEzaSprite(cx: Float, feetY: Float, u: Float, f: FighterState, 
             srcSize = IntSize(CELL, CELL),
             dstOffset = IntOffset((cx - 48 * px).roundToInt(), (feetY - 84 * px).roundToInt()),
             dstSize = IntSize(size, size),
-            colorFilter = ColorFilter.tint(tint, BlendMode.Modulate),
+            colorFilter = flashFilter,
             filterQuality = FilterQuality.None,
         )
     }

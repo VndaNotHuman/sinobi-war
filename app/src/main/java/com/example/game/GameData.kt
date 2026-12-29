@@ -642,6 +642,21 @@ object GameData {
             passiveName = "Hachibi", passiveDesc = "Sembuh 18 HP/dtk & kebal semua genjutsu."
         ),
         CharacterDef(
+            id = CharacterId.EZA, name = "Eza", spiritName = "Roh Serigala Bayangan",
+            weaponName = "Cakar Bayangan", roleSummary = "HP 1000 • Cakar, Teleport & Rantai",
+            ultimateName = "BERLUTUT!", ultimateDesc = "Rantai bayangan menghantam 300 dan membuat musuh stun 1.5 dtk.",
+            skills = listOf(
+                SkillDef(1, "Cakar Bayangan", 3.5f, "3 cakaran jarak dekat, total 150"),
+                SkillDef(2, "Langkah Bayangan", 5.5f, "Teleport ke musuh, 90 dmg & slow"),
+                SkillDef(3, "Bola Roh", 7.0f, "3 bola roh, total 165")
+            ),
+            maxHp = 1000, damageMultiplier = 1.0f, speedMultiplier = 1.05f, jumpMultiplier = 1.02f,
+            blockDamageFactor = 0.5f, healPerSec = 0f, isPlayable = true,
+            primaryColor = Color(0xFF7C3AED), glowColor = Color(0xFFB388FF),
+            portraitRes = R.drawable.img_konoha_icon_1798463467024, element = "SHADOW",
+            passiveName = "Tanpa Pasif", passiveDesc = "Mengandalkan kecepatan dan skill."
+        ),
+        CharacterDef(
             id = CharacterId.TEMARI, name = "Temari", spiritName = "Kunoichi Kipas Raksasa",
             weaponName = "Kipas Tiga Bulan", roleSummary = "HP 1100 • Kebal Jarak Jauh & Kirikiri Mai",
             ultimateName = "KIRIKIRI MAI", ultimateDesc = "Kamatari 400 dmg (2v2 dua musuh 330 masing-masing).",
@@ -738,6 +753,7 @@ object GameData {
         SkinDef("himawari_default", CharacterId.HIMAWARI, "Himawari Asli", SkinRarity.COMMON, Color(0xFFEC4899), Color(0xFFFDE047), Color(0xFF38BDF8), isDefault = true),
         SkinDef("shisui_default", CharacterId.SHISUI, "Shisui Asli", SkinRarity.COMMON, Color(0xFF059669), Color(0xFF111827), Color(0xFFFF2E63), isDefault = true),
         SkinDef("killer_bee_default", CharacterId.KILLER_BEE, "Killer Bee Asli", SkinRarity.COMMON, Color(0xFFCA8A04), Color(0xFF1E293B), Color(0xFF38BDF8), isDefault = true),
+        SkinDef("eza_default", CharacterId.EZA, "Eza Asli", SkinRarity.COMMON, Color(0xFF7C3AED), Color(0xFF0F172A), Color(0xFFB388FF), isDefault = true),
         SkinDef("temari_default", CharacterId.TEMARI, "Temari Asli", SkinRarity.COMMON, Color(0xFF7C3AED), Color(0xFF0F172A), Color(0xFF4ADE80), isDefault = true)
     )
 

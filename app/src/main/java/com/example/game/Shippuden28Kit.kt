@@ -28,7 +28,8 @@ object Shippuden28Kit {
         CharacterId.SASORI, CharacterId.GAARA, CharacterId.ROCK_LEE, CharacterId.NEJI,
         CharacterId.HINATA, CharacterId.SHIKAMARU, CharacterId.MIGHT_GUY, CharacterId.KAGUYA,
         CharacterId.BORUTO, CharacterId.SARADA, CharacterId.MITSUKI, CharacterId.KAWAKI,
-        CharacterId.HIMAWARI, CharacterId.SHISUI, CharacterId.KILLER_BEE, CharacterId.TEMARI
+        CharacterId.HIMAWARI, CharacterId.SHISUI, CharacterId.KILLER_BEE, CharacterId.TEMARI,
+        CharacterId.EZA
     )
 
     val S28_SUMMON_KINDS: Set<String> = setOf(
@@ -1176,6 +1177,17 @@ object Shippuden28Kit {
                     fighters[tSlot]?.let { fighters[tSlot] = applyDotSafe(it, bleedDur = 3.0f, bleedDps = 20f) }
                 }
             }
+            CharacterId.EZA -> when (skillSlot) {
+                1 -> if (abs(t.x - f.x) < 190f) {
+                    dealS28Dmg(slot, tSlot, fighters, 150f * skillMult, texts, particles, nextId, "CAKAR -150", Color(0xFFB388FF))
+                }
+                2 -> {
+                    fighters[slot] = f.copy(x = t.x - dir * 60f)
+                    dealS28Dmg(slot, tSlot, fighters, 90f * skillMult, texts, particles, nextId, "LANGKAH -90", Color(0xFFB388FF))
+                    fighters[tSlot]?.let { fighters[tSlot] = it.copy(slowTimer = max(it.slowTimer, 2.0f)) }
+                }
+                else -> dealS28Dmg(slot, tSlot, fighters, 165f * skillMult, texts, particles, nextId, "BOLA ROH -165", Color(0xFFB388FF), isRanged = true)
+            }
             else -> return false
         }
         return true
@@ -1202,6 +1214,10 @@ object Shippuden28Kit {
         val allySlot = allySlotOf(slot)
 
         when (f.characterId) {
+            CharacterId.EZA -> {
+                dealS28Dmg(slot, tSlot, fighters, 300f, texts, particles, nextId, "BERLUTUT! -300", Color(0xFFB388FF), isUltimate = true)
+                applyStunOrBossSlow(tSlot, fighters, 1.5f, 1.0f, texts, particles, nextId)
+            }
             CharacterId.TOBIRAMA -> {
                 dealS28Dmg(slot, tSlot, fighters, 380f, texts, particles, nextId, "GOJO KIBAKU -380!", Color(0xFF60A5FA), isUltimate = true, isExplosion = true)
                 applyStunOrBossSlow(tSlot, fighters, 1.5f, 1.0f, texts, particles, nextId)

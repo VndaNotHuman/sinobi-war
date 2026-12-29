@@ -120,7 +120,8 @@ enum class CharacterId(val displayName: String, val isMonster: Boolean = false, 
     HIMAWARI("Himawari"),
     SHISUI("Shisui"),
     KILLER_BEE("Killer Bee"),
-    TEMARI("Temari")
+    TEMARI("Temari"),
+    EZA("Eza")
 }
 
 enum class ArenaId(val displayName: String, val unlockLevel: Int) {
